@@ -1,0 +1,19 @@
+{
+  "maintainers": ["MapleOMsdba"],
+  "contributors": [
+    {
+      "role": "frontend",
+      "login": "__FRONTEND_GITHUB_USERNAME__",
+      "paths": ["frontend/", "docs/"]
+    },
+    {
+      "role": "backend",
+      "login": "__BACKEND_GITHUB_USERNAME__",
+      "paths": ["backend/", "docs/"]
+    }
+  ],
+  "documentation": {
+    "directory": "docs/",
+    "extensions": [".md", ".mdx", ".txt", ".rst", ".adoc", ".doc", ".docx", ".pdf"]
+  }
+}

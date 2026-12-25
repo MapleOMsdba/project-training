@@ -1,0 +1,100 @@
+name: Path ownership
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  path-ownership:
+    name: Path ownership guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check changed files against contributor paths
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const author = pr.user.login;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            // 始终读取 base 分支上的配置，PR 作者无法通过修改本文件绕过检查
+            const configResponse = await github.rest.repos.getContent({
+              owner,
+              repo,
+              path: '.github/path-owners.json',
+              ref: pr.base.sha,
+            });
+            const config = JSON.parse(
+              Buffer.from(configResponse.data.content, 'base64').toString('utf8')
+            );
+
+            const maintainers = (config.maintainers || []).map((u) => u.toLowerCase());
+            if (maintainers.includes(author.toLowerCase())) {
+              core.info(`@${author} 是项目负责人，允许修改仓库文件。`);
+              return;
+            }
+
+            const rule = (config.contributors || []).find(
+              (c) => (c.login || '').toLowerCase() === author.toLowerCase()
+            );
+            if (!rule) {
+              core.setFailed(
+                `@${author} 尚未被项目负责人添加到 .github/path-owners.json，暂时不能提交代码。`
+              );
+              return;
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+
+            const paths = new Set();
+            for (const f of files) {
+              paths.add(f.filename);
+              if (f.previous_filename) paths.add(f.previous_filename);
+            }
+
+            const allowed = Array.isArray(rule.paths) ? rule.paths : [];
+            const forbidden = [...paths].filter(
+              (p) => !allowed.some((prefix) => p.startsWith(prefix))
+            );
+
+            if (forbidden.length > 0) {
+              core.setFailed(
+                `@${author}（${rule.role || 'contributor'}）只能修改 ${allowed.join(', ')} 目录内的文件。越界文件：\n` +
+                  forbidden.map((p) => `- ${p}`).join('\n')
+              );
+              return;
+            }
+
+            // 每次提交（Pull Request）都必须至少新增/修改一个 docs/ 下的文档文件
+            const docRule = config.documentation || {};
+            const docDir = docRule.directory || 'docs/';
+            const docExts = (docRule.extensions || []).map((e) => e.toLowerCase());
+            const docsChanged = files.filter(
+              (f) =>
+                f.status !== 'removed' &&
+                f.filename.startsWith(docDir) &&
+                docExts.some((ext) => f.filename.toLowerCase().endsWith(ext))
+            );
+            if (docsChanged.length === 0) {
+              core.setFailed(
+                `@${author} 本次提交缺少文档：每次提交（Pull Request）至少需要新增或修改一个 ${docDir} 下的文档文件（${docExts.join('、')}）。\n` +
+                  `可参考 ${docDir}TEMPLATE.md 编写本次变更说明。`
+              );
+              return;
+            }
+
+            core.info(
+              `@${author}（${rule.role || 'contributor'}）本次只修改了 ${allowed.join(', ')} 内的 ${paths.size} 个文件，` +
+                `并包含 ${docsChanged.length} 个文档文件，检查通过。`
+            );

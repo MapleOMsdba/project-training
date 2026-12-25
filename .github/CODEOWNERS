@@ -1,0 +1,7 @@
+# CODEOWNERS — 代码审核归属
+#
+# 所有目录的审核人都是项目负责人，任何 PR 都需要负责人审核后才能合并。
+# 两位同学的修改范围（frontend/ 或 backend/，以及共享的 docs/）
+# 由 .github/workflows/path-ownership.yml 按 .github/path-owners.json 校验。
+
+* @MapleOMsdba
