@@ -1,0 +1,13 @@
+name: Smoke temp
+
+on:
+  push:
+    branches: [chore/verify-path-guard]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "hello from smoke test"
