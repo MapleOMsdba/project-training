@@ -26,3 +26,7 @@ git push -u origin backend/<功能名>
 - 不要修改 `frontend/`、`.github/`、根目录说明和其他同学的代码；
 - 后端依赖清单、配置模板、数据库脚本等也放在 `backend/` 内；
 - 不要提交 API Key、密码、`.env` 等敏感信息，也不提交虚拟环境和缓存目录。
+
+## ClassLens 后端
+
+首次运行请阅读[源码构建与交接说明](../docs/ClassLens-backend-handoff.md)。

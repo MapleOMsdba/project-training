@@ -1,0 +1,1025 @@
+{
+  "Sessions": {
+    "normal": [
+      {
+        "sessionId": 101,
+        "course": "人工智能应用开发",
+        "room": "A301",
+        "startsAt": "2026-12-23T08:00:00+08:00",
+        "endsAt": "2026-12-23T08:45:00+08:00",
+        "mode": "demo",
+        "cameraId": 1
+      }
+    ]
+  },
+  "Live": {
+    "normal": {
+      "sessionId": 101,
+      "expected": 40,
+      "signed": 36,
+      "pending": 4,
+      "online": true,
+      "lastSample": {
+        "sampledAt": "2026-12-23T08:30:00+08:00",
+        "visible": 34,
+        "assessable": 32,
+        "headsUp": 24
+      },
+      "previewUrl": "/media/demo/101.m3u8",
+      "summary": "练习时段，画面中低头书写的人数增加。",
+      "absent": 0,
+      "samples": [
+        {
+          "sampledAt": "2026-12-23T08:10:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 26
+        },
+        {
+          "sampledAt": "2026-12-23T08:30:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 24
+        }
+      ],
+      "segments": [
+        {
+          "start": "08:00",
+          "end": "08:22",
+          "activity": "讲授"
+        },
+        {
+          "start": "08:22",
+          "end": "08:45",
+          "activity": "练习"
+        }
+      ],
+      "overlay": {
+        "sampledAt": "2026-12-23T08:30:00+08:00",
+        "boxes": [
+          {
+            "x": 0.04,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          }
+        ]
+      }
+    },
+    "afterReview": {
+      "sessionId": 101,
+      "expected": 40,
+      "signed": 37,
+      "pending": 3,
+      "online": true,
+      "lastSample": {
+        "sampledAt": "2026-12-23T08:30:00+08:00",
+        "visible": 34,
+        "assessable": 32,
+        "headsUp": 24
+      },
+      "previewUrl": "/media/demo/101.m3u8",
+      "summary": "练习时段，画面中低头书写的人数增加。",
+      "absent": 0,
+      "samples": [
+        {
+          "sampledAt": "2026-12-23T08:10:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 26
+        },
+        {
+          "sampledAt": "2026-12-23T08:30:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 24
+        }
+      ],
+      "segments": [
+        {
+          "start": "08:00",
+          "end": "08:22",
+          "activity": "讲授"
+        },
+        {
+          "start": "08:22",
+          "end": "08:45",
+          "activity": "练习"
+        }
+      ],
+      "overlay": {
+        "sampledAt": "2026-12-23T08:30:00+08:00",
+        "boxes": [
+          {
+            "x": 0.04,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.05,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.235,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.85,
+            "y": 0.605,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.04,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.175,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.31,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.445,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.58,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          },
+          {
+            "x": 0.715,
+            "y": 0.79,
+            "width": 0.08,
+            "height": 0.14
+          }
+        ]
+      }
+    },
+    "offline": {
+      "sessionId": 101,
+      "expected": 40,
+      "signed": 36,
+      "pending": 4,
+      "online": false,
+      "lastSample": {
+        "sampledAt": "2026-12-23T08:30:00+08:00",
+        "visible": 34,
+        "assessable": 32,
+        "headsUp": 24
+      },
+      "previewUrl": null,
+      "summary": null,
+      "absent": 0,
+      "samples": [
+        {
+          "sampledAt": "2026-12-23T08:10:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 26
+        },
+        {
+          "sampledAt": "2026-12-23T08:30:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 24
+        }
+      ],
+      "segments": [
+        {
+          "start": "08:00",
+          "end": "08:22",
+          "activity": "讲授"
+        },
+        {
+          "start": "08:22",
+          "end": "08:45",
+          "activity": "练习"
+        }
+      ],
+      "overlay": null
+    },
+    "unavailable": {
+      "sessionId": 101,
+      "expected": 40,
+      "signed": 36,
+      "pending": 4,
+      "online": true,
+      "lastSample": null,
+      "previewUrl": null,
+      "summary": null,
+      "absent": 0,
+      "samples": [],
+      "segments": [
+        {
+          "start": "08:00",
+          "end": "08:22",
+          "activity": "讲授"
+        },
+        {
+          "start": "08:22",
+          "end": "08:45",
+          "activity": "练习"
+        }
+      ],
+      "overlay": null
+    },
+    "zero": {
+      "sessionId": 101,
+      "expected": 40,
+      "signed": 36,
+      "pending": 4,
+      "online": true,
+      "lastSample": {
+        "sampledAt": "2026-12-23T08:30:00+08:00",
+        "visible": 34,
+        "assessable": 0,
+        "headsUp": 0
+      },
+      "previewUrl": "/media/demo/101.m3u8",
+      "summary": "练习时段，画面中低头书写的人数增加。",
+      "absent": 0,
+      "samples": [
+        {
+          "sampledAt": "2026-12-23T08:10:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 26
+        },
+        {
+          "sampledAt": "2026-12-23T08:30:00+08:00",
+          "visible": 34,
+          "assessable": 0,
+          "headsUp": 0
+        }
+      ],
+      "segments": [
+        {
+          "start": "08:00",
+          "end": "08:22",
+          "activity": "讲授"
+        },
+        {
+          "start": "08:22",
+          "end": "08:45",
+          "activity": "练习"
+        }
+      ],
+      "overlay": null
+    }
+  },
+  "Roster": {
+    "normal": [
+      {
+        "studentId": 1,
+        "label": "S001",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:00:00+08:00"
+      },
+      {
+        "studentId": 2,
+        "label": "S002",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:00:08+08:00"
+      },
+      {
+        "studentId": 3,
+        "label": "S003",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:00:16+08:00"
+      },
+      {
+        "studentId": 4,
+        "label": "S004",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:00:24+08:00"
+      },
+      {
+        "studentId": 5,
+        "label": "S005",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:00:32+08:00"
+      },
+      {
+        "studentId": 6,
+        "label": "S006",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:00:40+08:00"
+      },
+      {
+        "studentId": 7,
+        "label": "S007",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:01:00+08:00"
+      },
+      {
+        "studentId": 8,
+        "label": "S008",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:01:08+08:00"
+      },
+      {
+        "studentId": 9,
+        "label": "S009",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:01:16+08:00"
+      },
+      {
+        "studentId": 10,
+        "label": "S010",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:01:24+08:00"
+      },
+      {
+        "studentId": 11,
+        "label": "S011",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:01:32+08:00"
+      },
+      {
+        "studentId": 12,
+        "label": "S012",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:01:40+08:00"
+      },
+      {
+        "studentId": 13,
+        "label": "S013",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:02:00+08:00"
+      },
+      {
+        "studentId": 14,
+        "label": "S014",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:02:08+08:00"
+      },
+      {
+        "studentId": 15,
+        "label": "S015",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:02:16+08:00"
+      },
+      {
+        "studentId": 16,
+        "label": "S016",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:02:24+08:00"
+      },
+      {
+        "studentId": 17,
+        "label": "S017",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:02:32+08:00"
+      },
+      {
+        "studentId": 18,
+        "label": "S018",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:02:40+08:00"
+      },
+      {
+        "studentId": 19,
+        "label": "S019",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:03:00+08:00"
+      },
+      {
+        "studentId": 20,
+        "label": "S020",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:03:08+08:00"
+      },
+      {
+        "studentId": 21,
+        "label": "S021",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:03:16+08:00"
+      },
+      {
+        "studentId": 22,
+        "label": "S022",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:03:24+08:00"
+      },
+      {
+        "studentId": 23,
+        "label": "S023",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:03:32+08:00"
+      },
+      {
+        "studentId": 24,
+        "label": "S024",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:03:40+08:00"
+      },
+      {
+        "studentId": 25,
+        "label": "S025",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:04:00+08:00"
+      },
+      {
+        "studentId": 26,
+        "label": "S026",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:04:08+08:00"
+      },
+      {
+        "studentId": 27,
+        "label": "S027",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:04:16+08:00"
+      },
+      {
+        "studentId": 28,
+        "label": "S028",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:04:24+08:00"
+      },
+      {
+        "studentId": 29,
+        "label": "S029",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:04:32+08:00"
+      },
+      {
+        "studentId": 30,
+        "label": "S030",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:04:40+08:00"
+      },
+      {
+        "studentId": 31,
+        "label": "S031",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:05:00+08:00"
+      },
+      {
+        "studentId": 32,
+        "label": "S032",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:05:08+08:00"
+      },
+      {
+        "studentId": 33,
+        "label": "S033",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:05:16+08:00"
+      },
+      {
+        "studentId": 34,
+        "label": "S034",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:05:24+08:00"
+      },
+      {
+        "studentId": 35,
+        "label": "S035",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:05:32+08:00"
+      },
+      {
+        "studentId": 36,
+        "label": "S036",
+        "status": "auto",
+        "firstSeenAt": "2026-12-23T08:05:40+08:00"
+      },
+      {
+        "studentId": 37,
+        "label": "S037",
+        "status": "pending",
+        "firstSeenAt": null
+      },
+      {
+        "studentId": 38,
+        "label": "S038",
+        "status": "pending",
+        "firstSeenAt": null
+      },
+      {
+        "studentId": 39,
+        "label": "S039",
+        "status": "pending",
+        "firstSeenAt": null
+      },
+      {
+        "studentId": 40,
+        "label": "S040",
+        "status": "pending",
+        "firstSeenAt": null
+      }
+    ]
+  },
+  "Review": {
+    "normal": {
+      "studentId": 37,
+      "status": "present",
+      "effectiveStatus": "present"
+    }
+  },
+  "Report": {
+    "normal": {
+      "sessionId": 101,
+      "expected": 40,
+      "signed": 36,
+      "pending": 4,
+      "samples": [
+        {
+          "sampledAt": "2026-12-23T08:10:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 26
+        },
+        {
+          "sampledAt": "2026-12-23T08:30:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 24
+        }
+      ],
+      "segments": [
+        {
+          "start": "08:00",
+          "end": "08:22",
+          "activity": "讲授"
+        },
+        {
+          "start": "08:22",
+          "end": "08:45",
+          "activity": "练习"
+        }
+      ],
+      "summary": "练习时段，画面中低头书写的人数增加。",
+      "absent": 0
+    },
+    "noModel": {
+      "sessionId": 101,
+      "expected": 40,
+      "signed": 36,
+      "pending": 4,
+      "samples": [
+        {
+          "sampledAt": "2026-12-23T08:10:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 26
+        },
+        {
+          "sampledAt": "2026-12-23T08:30:00+08:00",
+          "visible": 34,
+          "assessable": 32,
+          "headsUp": 24
+        }
+      ],
+      "segments": [
+        {
+          "start": "08:00",
+          "end": "08:22",
+          "activity": "讲授"
+        },
+        {
+          "start": "08:22",
+          "end": "08:45",
+          "activity": "练习"
+        }
+      ],
+      "summary": null,
+      "absent": 0
+    }
+  },
+  "Device": {
+    "normal": {
+      "cameraId": 1,
+      "label": "CAM01",
+      "online": true,
+      "edgeOnline": true,
+      "serviceOnline": true,
+      "lastHeartbeat": "2026-12-23T08:30:00+08:00",
+      "fps": 25,
+      "events": [
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 775,
+          "stage": "heartbeat"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "received"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "matched"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "saved"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "duplicate"
+        }
+      ]
+    },
+    "offline": {
+      "cameraId": 1,
+      "label": "CAM01",
+      "online": false,
+      "edgeOnline": true,
+      "serviceOnline": true,
+      "lastHeartbeat": "2026-12-23T08:30:00+08:00",
+      "fps": 0,
+      "events": [
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 775,
+          "stage": "heartbeat"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "received"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "matched"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "saved"
+        },
+        {
+          "at": "2026-12-23T08:30:00+08:00",
+          "msgId": 774,
+          "stage": "duplicate"
+        }
+      ]
+    }
+  }
+}

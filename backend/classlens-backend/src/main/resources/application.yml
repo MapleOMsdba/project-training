@@ -1,0 +1,72 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: classlens-backend
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:classlens;MODE=MySQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=DAY;DB_CLOSE_DELAY=-1}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE:always}
+      schema-locations: ${SQL_SCHEMA_LOCATIONS:classpath:db/h2/schema.sql}
+      encoding: UTF-8
+  servlet:
+    multipart:
+      enabled: true
+      max-request-size: 12MB
+      max-file-size: 4MB
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.classlens: INFO
+    org.springframework.security: WARN
+
+app:
+  mode: ${APP_MODE:demo}
+  zone: ${APP_ZONE:Asia/Shanghai}
+  push-key: ${EDGE_PUSH_KEY:change-me-demo-key}
+  internal-token: ${INTERNAL_TOKEN:dev-internal-token}
+  demo-date: ${APP_DEMO_DATE:2026-12-23}
+  demo-username: ${APP_DEMO_USERNAME:teacher1}
+  demo-password: ${APP_DEMO_PASSWORD:Demo@12345}
+  preview-url: ${APP_DEMO_PREVIEW_URL:/media/demo/101.m3u8}
+  heartbeat-ttl-seconds: ${HEARTBEAT_TTL_SECONDS:120}
+  cors:
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*}
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
+  edge:
+    enabled: ${EDGE_ENABLED:false}
+    base-url: ${EDGE_BASE_URL:http://127.0.0.1:8081}
+    username: ${EDGE_USERNAME:}
+    password: ${EDGE_PASSWORD:}
+    reconcile-interval-ms: ${EDGE_RECONCILE_INTERVAL_MS:60000}
+    initial-delay-ms: ${EDGE_INITIAL_DELAY_MS:10000}
+    initial-lookback-minutes: ${EDGE_INITIAL_LOOKBACK_MINUTES:10}
+    overlap-seconds: ${EDGE_OVERLAP_SECONDS:30}
+    page-size: ${EDGE_PAGE_SIZE:50}
+    max-pages: ${EDGE_MAX_PAGES:200}
+    connect-timeout-ms: ${EDGE_CONNECT_TIMEOUT_MS:2000}
+    read-timeout-ms: ${EDGE_READ_TIMEOUT_MS:5000}

@@ -1,0 +1,1391 @@
+openapi: 3.1.0
+info:
+  title: 课镜 ClassLens · 课程联调提案
+  version: 0.2.0
+  description: Web、Electron、移动端共用。时间使用带时区的 ISO 8601，segments 为课次当地 HH:mm，左闭右开。demo
+    与 live 数据隔离。沿用学校项目登录会话，具体凭证待联调。
+servers:
+- url: /api/v1
+paths:
+  /sessions:
+    get:
+      operationId: getSessions
+      summary: 当前教师可选课次
+      parameters: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sessions'
+              examples:
+                normal:
+                  value:
+                  - sessionId: 101
+                    course: 人工智能应用开发
+                    room: A301
+                    startsAt: '2026-12-23T08:00:00+08:00'
+                    endsAt: '2026-12-23T08:45:00+08:00'
+                    mode: demo
+                    cameraId: 1
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未登录
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 服务不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /sessions/{sessionId}/live:
+    get:
+      operationId: getLive
+      summary: 实时课堂，建议每 3 秒拉取。离线样本只表示最后一次有效观测
+      parameters:
+      - name: sessionId
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        in: path
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Live'
+              examples:
+                normal:
+                  value:
+                    sessionId: 101
+                    expected: 40
+                    signed: 36
+                    pending: 4
+                    online: true
+                    lastSample:
+                      sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    previewUrl: /media/demo/101.m3u8
+                    summary: 练习时段，画面中低头书写的人数增加。
+                    absent: 0
+                    samples:
+                    - sampledAt: '2026-12-23T08:10:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 26
+                    - sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    segments:
+                    - start: 08:00
+                      end: 08:22
+                      activity: 讲授
+                    - start: 08:22
+                      end: 08:45
+                      activity: 练习
+                    overlay:
+                      sampledAt: '2026-12-23T08:30:00+08:00'
+                      boxes:
+                      - x: 0.04
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                afterReview:
+                  value:
+                    sessionId: 101
+                    expected: 40
+                    signed: 37
+                    pending: 3
+                    online: true
+                    lastSample:
+                      sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    previewUrl: /media/demo/101.m3u8
+                    summary: 练习时段，画面中低头书写的人数增加。
+                    absent: 0
+                    samples:
+                    - sampledAt: '2026-12-23T08:10:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 26
+                    - sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    segments:
+                    - start: 08:00
+                      end: 08:22
+                      activity: 讲授
+                    - start: 08:22
+                      end: 08:45
+                      activity: 练习
+                    overlay:
+                      sampledAt: '2026-12-23T08:30:00+08:00'
+                      boxes:
+                      - x: 0.04
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.05
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.235
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.42
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.85
+                        y: 0.605
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.04
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.175
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.31
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.445
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.58
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                      - x: 0.715
+                        y: 0.79
+                        width: 0.08
+                        height: 0.14
+                offline:
+                  value:
+                    sessionId: 101
+                    expected: 40
+                    signed: 36
+                    pending: 4
+                    online: false
+                    lastSample:
+                      sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    previewUrl: null
+                    summary: null
+                    absent: 0
+                    samples:
+                    - sampledAt: '2026-12-23T08:10:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 26
+                    - sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    segments:
+                    - start: 08:00
+                      end: 08:22
+                      activity: 讲授
+                    - start: 08:22
+                      end: 08:45
+                      activity: 练习
+                    overlay: null
+                unavailable:
+                  value:
+                    sessionId: 101
+                    expected: 40
+                    signed: 36
+                    pending: 4
+                    online: true
+                    lastSample: null
+                    previewUrl: null
+                    summary: null
+                    absent: 0
+                    samples: []
+                    segments:
+                    - start: 08:00
+                      end: 08:22
+                      activity: 讲授
+                    - start: 08:22
+                      end: 08:45
+                      activity: 练习
+                    overlay: null
+                zero:
+                  value:
+                    sessionId: 101
+                    expected: 40
+                    signed: 36
+                    pending: 4
+                    online: true
+                    lastSample:
+                      sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 0
+                      headsUp: 0
+                    previewUrl: /media/demo/101.m3u8
+                    summary: 练习时段，画面中低头书写的人数增加。
+                    absent: 0
+                    samples:
+                    - sampledAt: '2026-12-23T08:10:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 26
+                    - sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 0
+                      headsUp: 0
+                    segments:
+                    - start: 08:00
+                      end: 08:22
+                      activity: 讲授
+                    - start: 08:22
+                      end: 08:45
+                      activity: 练习
+                    overlay: null
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未登录
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 服务不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /sessions/{sessionId}/attendance:
+    get:
+      operationId: getRoster
+      summary: 全班名单，客户端按状态筛选
+      parameters:
+      - name: sessionId
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        in: path
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Roster'
+              examples:
+                normal:
+                  value:
+                  - studentId: 1
+                    label: S001
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:00:00+08:00'
+                  - studentId: 2
+                    label: S002
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:00:08+08:00'
+                  - studentId: 3
+                    label: S003
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:00:16+08:00'
+                  - studentId: 4
+                    label: S004
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:00:24+08:00'
+                  - studentId: 5
+                    label: S005
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:00:32+08:00'
+                  - studentId: 6
+                    label: S006
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:00:40+08:00'
+                  - studentId: 7
+                    label: S007
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:01:00+08:00'
+                  - studentId: 8
+                    label: S008
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:01:08+08:00'
+                  - studentId: 9
+                    label: S009
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:01:16+08:00'
+                  - studentId: 10
+                    label: S010
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:01:24+08:00'
+                  - studentId: 11
+                    label: S011
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:01:32+08:00'
+                  - studentId: 12
+                    label: S012
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:01:40+08:00'
+                  - studentId: 13
+                    label: S013
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:02:00+08:00'
+                  - studentId: 14
+                    label: S014
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:02:08+08:00'
+                  - studentId: 15
+                    label: S015
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:02:16+08:00'
+                  - studentId: 16
+                    label: S016
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:02:24+08:00'
+                  - studentId: 17
+                    label: S017
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:02:32+08:00'
+                  - studentId: 18
+                    label: S018
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:02:40+08:00'
+                  - studentId: 19
+                    label: S019
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:03:00+08:00'
+                  - studentId: 20
+                    label: S020
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:03:08+08:00'
+                  - studentId: 21
+                    label: S021
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:03:16+08:00'
+                  - studentId: 22
+                    label: S022
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:03:24+08:00'
+                  - studentId: 23
+                    label: S023
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:03:32+08:00'
+                  - studentId: 24
+                    label: S024
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:03:40+08:00'
+                  - studentId: 25
+                    label: S025
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:04:00+08:00'
+                  - studentId: 26
+                    label: S026
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:04:08+08:00'
+                  - studentId: 27
+                    label: S027
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:04:16+08:00'
+                  - studentId: 28
+                    label: S028
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:04:24+08:00'
+                  - studentId: 29
+                    label: S029
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:04:32+08:00'
+                  - studentId: 30
+                    label: S030
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:04:40+08:00'
+                  - studentId: 31
+                    label: S031
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:05:00+08:00'
+                  - studentId: 32
+                    label: S032
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:05:08+08:00'
+                  - studentId: 33
+                    label: S033
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:05:16+08:00'
+                  - studentId: 34
+                    label: S034
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:05:24+08:00'
+                  - studentId: 35
+                    label: S035
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:05:32+08:00'
+                  - studentId: 36
+                    label: S036
+                    status: auto
+                    firstSeenAt: '2026-12-23T08:05:40+08:00'
+                  - studentId: 37
+                    label: S037
+                    status: pending
+                    firstSeenAt: null
+                  - studentId: 38
+                    label: S038
+                    status: pending
+                    firstSeenAt: null
+                  - studentId: 39
+                    label: S039
+                    status: pending
+                    firstSeenAt: null
+                  - studentId: 40
+                    label: S040
+                    status: pending
+                    firstSeenAt: null
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未登录
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 服务不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /sessions/{sessionId}/attendance/{studentId}:
+    put:
+      operationId: putReview
+      summary: 幂等覆盖人工结果，pending 撤销人工覆盖；有有效签到时恢复 auto，否则 pending。返回人工覆盖状态
+      parameters:
+      - name: sessionId
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        in: path
+      - name: studentId
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        in: path
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+              examples:
+                normal:
+                  value:
+                    studentId: 37
+                    status: present
+                    effectiveStatus: present
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未登录
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 服务不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - status
+              additionalProperties: false
+              properties:
+                status:
+                  type: string
+                  enum:
+                  - present
+                  - absent
+                  - pending
+            example:
+              status: present
+  /sessions/{sessionId}/report:
+    get:
+      operationId: getReport
+      summary: 按时间升序返回有效样本和分段，前端导出
+      parameters:
+      - name: sessionId
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        in: path
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+              examples:
+                normal:
+                  value:
+                    sessionId: 101
+                    expected: 40
+                    signed: 36
+                    pending: 4
+                    samples:
+                    - sampledAt: '2026-12-23T08:10:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 26
+                    - sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    segments:
+                    - start: 08:00
+                      end: 08:22
+                      activity: 讲授
+                    - start: 08:22
+                      end: 08:45
+                      activity: 练习
+                    summary: 练习时段，画面中低头书写的人数增加。
+                    absent: 0
+                noModel:
+                  value:
+                    sessionId: 101
+                    expected: 40
+                    signed: 36
+                    pending: 4
+                    samples:
+                    - sampledAt: '2026-12-23T08:10:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 26
+                    - sampledAt: '2026-12-23T08:30:00+08:00'
+                      visible: 34
+                      assessable: 32
+                      headsUp: 24
+                    segments:
+                    - start: 08:00
+                      end: 08:22
+                      activity: 讲授
+                    - start: 08:22
+                      end: 08:45
+                      activity: 练习
+                    summary: null
+                    absent: 0
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未登录
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 服务不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /cameras/{cameraId}/health:
+    get:
+      operationId: getDevice
+      summary: 设备链路与最近脱敏事件，同秒按数组顺序
+      parameters:
+      - name: cameraId
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        in: path
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+              examples:
+                normal:
+                  value:
+                    cameraId: 1
+                    label: CAM01
+                    online: true
+                    edgeOnline: true
+                    serviceOnline: true
+                    lastHeartbeat: '2026-12-23T08:30:00+08:00'
+                    fps: 25
+                    events:
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 775
+                      stage: heartbeat
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: received
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: matched
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: saved
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: duplicate
+                offline:
+                  value:
+                    cameraId: 1
+                    label: CAM01
+                    online: false
+                    edgeOnline: true
+                    serviceOnline: true
+                    lastHeartbeat: '2026-12-23T08:30:00+08:00'
+                    fps: 0
+                    events:
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 775
+                      stage: heartbeat
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: received
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: matched
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: saved
+                    - at: '2026-12-23T08:30:00+08:00'
+                      msgId: 774
+                      stage: duplicate
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未登录
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 服务不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+    Sessions:
+      type: array
+      items:
+        type: object
+        required:
+        - sessionId
+        - course
+        - room
+        - startsAt
+        - endsAt
+        - mode
+        - cameraId
+        properties:
+          sessionId:
+            type: integer
+            minimum: 0
+          course:
+            type: string
+          room:
+            type: string
+          startsAt:
+            type: string
+            format: date-time
+          endsAt:
+            type: string
+            format: date-time
+          mode:
+            type: string
+            enum:
+            - demo
+            - live
+          cameraId:
+            type:
+            - integer
+            - 'null'
+            minimum: 0
+    Live:
+      type: object
+      required:
+      - sessionId
+      - expected
+      - signed
+      - pending
+      - online
+      - lastSample
+      - previewUrl
+      - summary
+      - samples
+      - segments
+      - overlay
+      - absent
+      properties:
+        sessionId:
+          type: integer
+          minimum: 0
+        expected:
+          type: integer
+          minimum: 0
+        signed:
+          type: integer
+          minimum: 0
+          description: 去重后到课人数，含人工确认
+        pending:
+          type: integer
+          minimum: 0
+        online:
+          type: boolean
+        lastSample:
+          type:
+          - object
+          - 'null'
+          required:
+          - sampledAt
+          - visible
+          - assessable
+          - headsUp
+          properties:
+            sampledAt:
+              type: string
+              format: date-time
+            visible:
+              type: integer
+              minimum: 0
+            assessable:
+              type: integer
+              minimum: 0
+            headsUp:
+              type: integer
+              minimum: 0
+        previewUrl:
+          type:
+          - string
+          - 'null'
+        summary:
+          type:
+          - string
+          - 'null'
+          description: 群体描述，模型不可用时为 null
+        samples:
+          type: array
+          items:
+            type: object
+            required:
+            - sampledAt
+            - visible
+            - assessable
+            - headsUp
+            properties:
+              sampledAt:
+                type: string
+                format: date-time
+              visible:
+                type: integer
+                minimum: 0
+              assessable:
+                type: integer
+                minimum: 0
+              headsUp:
+                type: integer
+                minimum: 0
+          description: 按采样时间升序，缺样本返回空数组
+        segments:
+          type: array
+          items:
+            type: object
+            required:
+            - start
+            - end
+            - activity
+            properties:
+              start:
+                type: string
+                pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+              end:
+                type: string
+                pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+              activity:
+                type: string
+        overlay:
+          type:
+          - object
+          - 'null'
+          required:
+          - sampledAt
+          - boxes
+          properties:
+            sampledAt:
+              type: string
+              format: date-time
+            boxes:
+              type: array
+              items:
+                type: object
+                required:
+                - x
+                - y
+                - width
+                - height
+                properties:
+                  x:
+                    type: number
+                    minimum: 0
+                    maximum: 1
+                  y:
+                    type: number
+                    minimum: 0
+                    maximum: 1
+                  width:
+                    type: number
+                    minimum: 0
+                    maximum: 1
+                  height:
+                    type: number
+                    minimum: 0
+                    maximum: 1
+          description: 仅同一采样帧可叠加，以未裁剪原图左上角为原点的归一化矩形，按实际渲染区域换算。不含身份标记。
+        absent:
+          type: integer
+          minimum: 0
+          description: 仅人工已确认缺勤
+    Roster:
+      type: array
+      items:
+        type: object
+        required:
+        - studentId
+        - label
+        - status
+        - firstSeenAt
+        properties:
+          studentId:
+            type: integer
+            minimum: 0
+          label:
+            type: string
+          status:
+            type: string
+            enum:
+            - auto
+            - pending
+            - present
+            - absent
+          firstSeenAt:
+            type:
+            - string
+            - 'null'
+            format: date-time
+    Review:
+      type: object
+      required:
+      - studentId
+      - status
+      - effectiveStatus
+      properties:
+        studentId:
+          type: integer
+          minimum: 0
+        status:
+          type: string
+          enum:
+          - present
+          - absent
+          - pending
+        effectiveStatus:
+          type: string
+          enum:
+          - auto
+          - pending
+          - present
+          - absent
+    Report:
+      type: object
+      required:
+      - sessionId
+      - expected
+      - signed
+      - pending
+      - samples
+      - segments
+      - summary
+      - absent
+      properties:
+        sessionId:
+          type: integer
+          minimum: 0
+        expected:
+          type: integer
+          minimum: 0
+        signed:
+          type: integer
+          minimum: 0
+          description: 去重后到课人数，含人工确认
+        pending:
+          type: integer
+          minimum: 0
+        samples:
+          type: array
+          items:
+            type: object
+            required:
+            - sampledAt
+            - visible
+            - assessable
+            - headsUp
+            properties:
+              sampledAt:
+                type: string
+                format: date-time
+              visible:
+                type: integer
+                minimum: 0
+              assessable:
+                type: integer
+                minimum: 0
+              headsUp:
+                type: integer
+                minimum: 0
+          description: 按采样时间升序，缺样本返回空数组
+        segments:
+          type: array
+          items:
+            type: object
+            required:
+            - start
+            - end
+            - activity
+            properties:
+              start:
+                type: string
+                pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+              end:
+                type: string
+                pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+              activity:
+                type: string
+        summary:
+          type:
+          - string
+          - 'null'
+          description: 群体描述，模型不可用时为 null
+        absent:
+          type: integer
+          minimum: 0
+          description: 仅人工已确认缺勤
+    Device:
+      type: object
+      required:
+      - cameraId
+      - label
+      - online
+      - edgeOnline
+      - serviceOnline
+      - lastHeartbeat
+      - fps
+      - events
+      properties:
+        cameraId:
+          type: integer
+          minimum: 0
+        label:
+          type: string
+        online:
+          type: boolean
+        edgeOnline:
+          type: boolean
+        serviceOnline:
+          type: boolean
+        lastHeartbeat:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        fps:
+          type: number
+          minimum: 0
+        events:
+          type: array
+          items:
+            type: object
+            required:
+            - at
+            - msgId
+            - stage
+            properties:
+              at:
+                type: string
+                format: date-time
+              msgId:
+                type: integer
+                minimum: 0
+              stage:
+                type: string
+                enum:
+                - received
+                - matched
+                - saved
+                - duplicate
+                - unmatched
+                - rejected
+                - heartbeat
